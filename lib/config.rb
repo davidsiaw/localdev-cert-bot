@@ -1,9 +1,13 @@
 # frozen_string_literal: true
 
 # Config — reads all required ENV variables
+#
+# Blank values ("" or whitespace) count as unset, since env files and compose
+# `${VAR}` substitutions produce empty strings for missing values.
 module Config
   def self.env(key, required: true, default: nil)
-    val = ENV[key] || default
+    val = ENV.fetch(key, nil)
+    val = default if val.nil? || val.strip.empty?
     raise "ENV['#{key}'] is required but not set" if required && val.nil?
 
     val
@@ -18,19 +22,19 @@ module Config
   end
 
   def self.op_token
-    ENV['OP_SERVICE_ACCOUNT_TOKEN'] || ENV.fetch('OP_TOKEN', nil)
+    env('OP_SERVICE_ACCOUNT_TOKEN', required: false) || env('OP_TOKEN', required: false)
   end
 
   def self.op_account
-    ENV.fetch('OP_ACCOUNT', nil)
+    env('OP_ACCOUNT', required: false)
   end
 
   def self.op_vault
-    ENV.fetch('OP_VAULT', 'Certificates')
+    env('OP_VAULT', required: false, default: 'Certificates')
   end
 
   def self.op_item_name(domain)
-    ENV.fetch('OP_ITEM_NAME', "#{domain} wildcard certs")
+    env('OP_ITEM_NAME', required: false, default: "#{domain} wildcard certs")
   end
 
   def self.email
@@ -38,10 +42,10 @@ module Config
   end
 
   def self.agree_tos?
-    ENV.fetch('CERTBOT_AGREE', 'true') == 'true'
+    env('CERTBOT_AGREE', required: false, default: 'true') == 'true'
   end
 
   def self.staging?
-    ENV.fetch('LE_STAGING', 'false') == 'true'
+    env('LE_STAGING', required: false, default: 'false') == 'true'
   end
 end

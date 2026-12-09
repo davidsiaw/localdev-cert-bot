@@ -14,7 +14,7 @@ Request a new wildcard certificate from Let's Encrypt and upload it to 1Password
 docker compose -f stack-definition.yml run --rm certbot renew
 ```
 
-This is the default operation — it runs automatically every hour in the container loop.
+This is the default operation — it runs automatically every `CHECK_INTERVAL` seconds (default 1 hour) in the container loop.
 
 **What it does:**
 1. Writes Cloudflare credentials to `/tmp/cf.ini`

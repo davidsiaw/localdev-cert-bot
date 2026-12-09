@@ -22,3 +22,7 @@ ENV BUNDLE_WITHOUT=development
 RUN bundle install --no-cache
 
 COPY lib/ lib/
+COPY bin/ bin/
+
+# No args: renew loop. With an operation (e.g. `list`): run it once.
+ENTRYPOINT ["/app/bin/run"]

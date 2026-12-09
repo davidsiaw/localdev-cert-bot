@@ -30,6 +30,7 @@
 | `lib/op.rb` | 1Password CLI integration (op_cmd helper) |
 | `lib/op_items.rb` | 1Password item operations (upload, find, list) |
 | `lib/cert_store.rb` | Reads cert files from `/etc/letsencrypt` |
+| `bin/run` | Container entrypoint — renew loop, or a single operation when given one |
 
 ## Design Decisions
 

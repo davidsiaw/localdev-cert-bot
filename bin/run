@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Container entrypoint.
+#
+#   bin/run              - check/renew every CHECK_INTERVAL seconds (default 3600), forever
+#   bin/run <operation>  - run one operation (renew, upload, list, revoke, force-renew) and exit
+set -u
+cd "$(dirname "$0")/.."
+
+if [ $# -gt 0 ]; then
+  exec ruby lib/certbot_cloudflare.rb "$@"
+fi
+
+interval="${CHECK_INTERVAL:-3600}"
+if ! [[ "$interval" =~ ^[1-9][0-9]*$ ]]; then
+  echo "CHECK_INTERVAL must be a positive number of seconds, got: '$interval'" >&2
+  exit 1
+fi
+
+# As PID 1, bash ignores SIGTERM unless trapped, and only runs traps once the
+# foreground command finishes. Running each step in the background and
+# waiting on it lets `docker stop` take effect immediately.
+child=
+stop() {
+  echo "Stopping."
+  [ -n "$child" ] && kill -TERM "$child" 2>/dev/null
+  exit 0
+}
+trap stop TERM INT
+
+while true; do
+  echo "=== $(date) ==="
+  ruby lib/certbot_cloudflare.rb renew &
+  child=$!
+  wait "$child"
+  echo "Next check in ${interval}s..."
+  sleep "$interval" &
+  child=$!
+  wait "$child"
+done

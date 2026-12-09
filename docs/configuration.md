@@ -20,6 +20,9 @@ All configuration is done via environment variables.
 | `OP_VAULT` | `Certificates` | 1Password vault name |
 | `OP_ITEM_NAME` | `<domain> wildcard certs` | Item name pattern in 1Password |
 | `OP_ACCOUNT` | auto-detected | 1Password account slug |
+| `CHECK_INTERVAL` | `3600` | Seconds between renewal checks in the container loop |
+
+Blank values (e.g. `OP_ITEM_NAME=` in an env file, or an unset `${VAR}` in compose) are treated as unset, so the default applies.
 
 ## Environment File
 
