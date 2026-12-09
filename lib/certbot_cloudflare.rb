@@ -8,6 +8,7 @@
 #   upload  - Upload existing certs from /etc/letsencrypt to 1Password
 #   list    - List cert domains known in 1Password
 #   revoke  - Revoke existing certificates
+#   force-renew - Renew even if the certificate is not yet due
 
 require_relative 'config'
 require_relative 'certbot'
@@ -88,14 +89,6 @@ class CertbotCloudflare
   def revoke_certs
     puts "=== Revoking certificates for *.#{domain} ==="
     Certbot.new.revoke_wildcard
-    puts '=== Done ==='
-  end
-
-  def force_renew
-    puts "=== Forcing wildcard certificate renewal for *.#{domain} ==="
-    cert_data = Certbot.new.fetch_wildcard
-    puts '=== Uploading to 1Password ==='
-    Op.new.upload_cert(domain, cert_data)
     puts '=== Done ==='
   end
 end

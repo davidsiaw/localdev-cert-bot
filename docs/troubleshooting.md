@@ -5,7 +5,7 @@
 Check that certbot ran successfully:
 
 ```bash
-docker compose logs certbot | grep -i certbot
+docker compose -f stack-definition.yml logs certbot | grep -i certbot
 ```
 
 Verify the cert files exist inside the container:
@@ -37,16 +37,16 @@ Staging certificates are not trusted by browsers — only use for testing.
 
 ## Container won't start
 
-Check the build logs:
+Rebuild the image and check the build output:
 
 ```bash
-docker compose build certbot
+docker build -t davidsiaw/localdevbot .
 ```
 
 Check container logs for errors:
 
 ```bash
-docker compose logs certbot
+docker compose -f stack-definition.yml logs certbot
 ```
 
 ## Portainer deployment issues

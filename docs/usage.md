@@ -15,17 +15,18 @@ The container runs forever with `restart: unless-stopped`.
 
 ```bash
 cp .env.example .env
-docker compose up --build -d
+docker volume create certbot-data && docker volume create certbot-work && docker volume create certbot-logs
+docker compose -f stack-definition.yml up -d
 ```
 
 ### View logs
 
 ```bash
 # Follow logs in real-time
-docker compose logs -f certbot
+docker compose -f stack-definition.yml logs -f certbot
 
 # View last 100 lines
-docker compose logs --tail=100 certbot
+docker compose -f stack-definition.yml logs --tail=100 certbot
 ```
 
 ## Manual Operations
@@ -33,7 +34,7 @@ docker compose logs --tail=100 certbot
 Run individual operations by overriding the container command:
 
 ```bash
-docker compose run --rm certbot <operation>
+docker compose -f stack-definition.yml run --rm certbot <operation>
 ```
 
 See [Operations](operations.md) for details on each command.

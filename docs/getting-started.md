@@ -23,7 +23,7 @@ Create a Cloudflare API token with at least these permissions:
 
 1. Create a vault (or use an existing one, e.g. `Certificates`)
 2. Create a **Service Account** and note the token
-3. The app will automatically create an item in the vault with three password fields: `crt`, `key`, `chain`
+3. The app will automatically create an item in the vault with three concealed fields: `fullchain`, `privkey`, `chain`
 
 ### 3. Deploy to Portainer
 
@@ -36,7 +36,8 @@ Create a Cloudflare API token with at least these permissions:
 
 ```bash
 cp .env.example .env
-docker compose up --build -d
+docker volume create certbot-data && docker volume create certbot-work && docker volume create certbot-logs
+docker compose -f stack-definition.yml up -d
 ```
 
 See [Configuration](configuration.md) for all env var options.

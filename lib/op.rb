@@ -13,10 +13,12 @@ class Op
     @account = Config.op_account
   end
 
+  # Runs `op` without a shell; the token is passed via the environment
+  # so it never appears in the process list.
   def op_cmd(*args)
-    account_arg = @account ? "--account #{@account}" : ''
-    cmd = "OP_SERVICE_ACCOUNT_TOKEN=#{@token} op #{args.join(' ')} #{account_arg} < /dev/null"
-    stdout, stderr, status = Open3.capture3(cmd)
+    args += ['--account', @account] if @account
+    env = { 'OP_SERVICE_ACCOUNT_TOKEN' => @token }
+    stdout, stderr, status = Open3.capture3(env, 'op', *args, stdin_data: '')
     raise "op failed: #{stderr.strip}" unless status.success?
 
     stdout

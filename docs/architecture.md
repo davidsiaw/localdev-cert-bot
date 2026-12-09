@@ -14,8 +14,9 @@
        ▼
 ┌──────────────┐     ┌──────────────┐
 │  CertStore   │────>│   1Password  │
-└──────────────┘     │   (crt, key, │
-                     │    chain)    │
+└──────────────┘     │ (fullchain,  │
+                     │ privkey,     │
+                     │ chain)       │
                      └──────────────┘
 ```
 
@@ -23,7 +24,7 @@
 
 | File | Purpose |
 |------|---------|
-| `lib/certbot_cloudflare.rb` | Main entry point — handles renew, upload, list, revoke |
+| `lib/certbot_cloudflare.rb` | Main entry point — handles renew, upload, list, revoke, force-renew |
 | `lib/config.rb` | Reads all ENV variables (module namespace) |
 | `lib/certbot.rb` | Wraps certbot CLI with Cloudflare DNS-01 |
 | `lib/op.rb` | 1Password CLI integration (op_cmd helper) |

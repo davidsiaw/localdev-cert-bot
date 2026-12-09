@@ -40,4 +40,8 @@ module Config
   def self.agree_tos?
     ENV.fetch('CERTBOT_AGREE', 'true') == 'true'
   end
+
+  def self.staging?
+    ENV.fetch('LE_STAGING', 'false') == 'true'
+  end
 end

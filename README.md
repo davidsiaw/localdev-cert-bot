@@ -6,7 +6,8 @@ Automated wildcard TLS certificate renewal via Let's Encrypt + Cloudflare DNS, w
 
 ```bash
 cp .env.example .env
-docker compose up --build -d
+docker volume create certbot-data && docker volume create certbot-work && docker volume create certbot-logs
+docker compose -f stack-definition.yml up -d
 ```
 
 ## Documentation

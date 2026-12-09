@@ -15,7 +15,7 @@ All configuration is done via environment variables.
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `CERTBOT_EMAIL` | `admin@<domain>` | Contact email for Let's Encrypt |
-| `CERTBOT_AGREE` | `true` | Agree to Let's Encrypt Terms of Service |
+| `CERTBOT_AGREE` | `true` | Agree to Let's Encrypt Terms of Service (`--agree-tos`). If `false`, certbot needs a previously registered account |
 | `LE_STAGING` | `false` | Use Let's Encrypt staging (higher rate limits, test certs) |
 | `OP_VAULT` | `Certificates` | 1Password vault name |
 | `OP_ITEM_NAME` | `<domain> wildcard certs` | Item name pattern in 1Password |
