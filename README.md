@@ -20,3 +20,11 @@ docker compose -f stack-definition.yml up -d
 | [Operations](docs/operations.md) | Detailed guide for renew, upload, list, revoke |
 | [Architecture](docs/architecture.md) | How it works under the hood |
 | [Troubleshooting](docs/troubleshooting.md) | Common issues and fixes |
+
+## Development
+
+```bash
+bundle install
+bundle exec minitest test/   # tests (no network, certbot or op needed)
+bundle exec rubocop
+```

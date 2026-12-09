@@ -2,9 +2,14 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.3)
+    drb (2.3.0)
     json (2.19.9)
     language_server-protocol (3.17.0.5)
     lint_roller (1.1.0)
+    minitest (6.1.0)
+      drb (~> 2.0)
+      prism (>= 1.5, < 3)
+    minitest-mock (5.27.0)
     parallel (1.28.0)
     parser (3.3.11.1)
       ast (~> 2.4.1)
@@ -37,6 +42,8 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
+  minitest
+  minitest-mock
   rubocop
 
 BUNDLED WITH

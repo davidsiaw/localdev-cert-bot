@@ -3,5 +3,7 @@
 source 'https://rubygems.org'
 
 group :development do
+  gem 'minitest'
+  gem 'minitest-mock'
   gem 'rubocop'
 end

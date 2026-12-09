@@ -22,7 +22,7 @@ class Certbot
     args << '--agree-tos' if Config.agree_tos?
     args << '--staging' if Config.staging?
     args << '--force-renewal' if force
-    args + ['--email', email, '--domain', "*.#{domain}", '--domain', domain]
+    args + ['--cert-name', domain, '--email', email, '--domain', "*.#{domain}", '--domain', domain]
   end
 
   def write_cf_ini

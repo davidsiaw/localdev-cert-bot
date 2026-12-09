@@ -45,11 +45,27 @@ class CertbotCloudflare
     exit 1
   end
 
+  # Uploads only when 1Password doesn't already have this exact cert, so the
+  # hourly loop doesn't rewrite the item (and its history) every run.
   def fetch_and_upload(force: false)
     cert_data = fetch_or_renew(force: force)
+    if CertStore.new.uploaded?(domain, cert_data, upload_destination)
+      puts '=== 1Password already has this certificate, skipping upload ==='
+      return
+    end
+
     puts '=== Uploading to 1Password ==='
+    upload(cert_data)
+  end
+
+  def upload(cert_data)
     Op.new.upload_cert(domain, cert_data)
+    CertStore.new.mark_uploaded(domain, cert_data, upload_destination)
     puts '=== Done ==='
+  end
+
+  def upload_destination
+    "#{Config.op_vault}/#{Config.op_item_name(domain)}"
   end
 
   def fetch_or_renew(force: false)
@@ -75,9 +91,7 @@ class CertbotCloudflare
 
   def upload_existing
     puts '=== Uploading existing certs to 1Password ==='
-    cert_data = CertStore.new.load(domain)
-    Op.new.upload_cert(domain, cert_data)
-    puts '=== Done ==='
+    upload(CertStore.new.load(domain))
   end
 
   def list_certs_in_1password
@@ -94,5 +108,4 @@ class CertbotCloudflare
 end
 
 # --- CLI ---
-operation = ARGV[0] || 'renew'
-CertbotCloudflare.new.run(operation)
+CertbotCloudflare.new.run(ARGV[0] || 'renew') if $PROGRAM_NAME == __FILE__

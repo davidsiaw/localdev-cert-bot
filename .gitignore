@@ -1,2 +1,6 @@
 .DS_Store
 docker-compose.yml
+.env
+.env.*
+!.env.example
+.pi-sessions/
